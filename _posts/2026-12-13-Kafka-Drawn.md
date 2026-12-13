@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Kafka, Drawn: A Visual Study Guide to Apache Kafka"
-description: "The log, producers, brokers, storage, replication, KRaft, consumer groups, transactions, queues and tiered storage, built up from first principles in 46 diagrams and five interactive explainers."
+description: "The log, producers, brokers, storage, replication, KRaft, consumer groups, transactions, queues and tiered storage, built up from first principles in 46 diagrams and six interactive explainers."
 image:
   path: /images/kafka/00-live-topic.webp
   alt: "A live Kafka topic named orders with three partitions. Two producers append records whose colour is their key; each key always lands in the same partition. Consumer groups billing and analytics read at their own offsets."
