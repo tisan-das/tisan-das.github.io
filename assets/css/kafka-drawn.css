@@ -1,0 +1,815 @@
+/* "Kafka, Drawn" (_posts/2026-12-05-Kafka-Drawn.md). The post links this file
+   itself, so nothing here reaches another page. It styles the live hero and
+   the "Try it" explainers (assets/js/kafka-drawn.js), the numbers strip, and
+   a few things a post of this length needs: part openers, citation marks, a
+   highlight on the reference or figure a link lands on.
+
+   The --kd-* colours are the ones the figures in images/kafka/ were drawn
+   with, so what the script draws matches them in both themes. */
+
+.post {
+  --kd-card: #ffffff;
+  --kd-border: #e4e1d8;
+  --kd-ink: #15151b;
+  --kd-ink2: #50535e;
+  --kd-line: #7f8490;
+  --kd-hair: #d9d6cd;
+  --kd-surf: #ffffff;
+  --kd-surf2: #f4f2ec;
+  --kd-acc: #00a862;
+  --kd-accd: #00703f;
+  --kd-mist: #e4f6ec;
+  --kd-amber: #c98500;
+  --kd-amberd: #7a5000;
+  --kd-amberm: #fff0cf;
+  --kd-red: #d6393f;
+  --kd-redm: #fde7e7;
+  --kd-blue: #2a64d6;
+  --kd-blued: #1d4ea8;
+  --kd-bluem: #e5edfc;
+  --kd-on: #00703f;
+  --kd-on-ink: #ffffff;
+  --kd-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+}
+
+:root[data-bs-theme='dark'] .post {
+  --kd-card: #181b25;
+  --kd-border: #2a2e3d;
+  --kd-ink: #e6e8f0;
+  --kd-ink2: #a4a9bb;
+  --kd-line: #868ba1;
+  --kd-hair: #353b4e;
+  --kd-surf: #20242f;
+  --kd-surf2: #272c3a;
+  --kd-acc: #2bd389;
+  --kd-accd: #7ef0bb;
+  --kd-mist: #12352a;
+  --kd-amber: #f0b43c;
+  --kd-amberd: #ffd27a;
+  --kd-amberm: #352c14;
+  --kd-red: #ff6b70;
+  --kd-redm: #40191e;
+  --kd-blue: #7aa5ff;
+  --kd-blued: #a9c4ff;
+  --kd-bluem: #1a2a4f;
+  --kd-on: #2bd389;
+  --kd-on-ink: #0b1a13;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) .post {
+    --kd-card: #181b25;
+    --kd-border: #2a2e3d;
+    --kd-ink: #e6e8f0;
+    --kd-ink2: #a4a9bb;
+    --kd-line: #868ba1;
+    --kd-hair: #353b4e;
+    --kd-surf: #20242f;
+    --kd-surf2: #272c3a;
+    --kd-acc: #2bd389;
+    --kd-accd: #7ef0bb;
+    --kd-mist: #12352a;
+    --kd-amber: #f0b43c;
+    --kd-amberd: #ffd27a;
+    --kd-amberm: #352c14;
+    --kd-red: #ff6b70;
+    --kd-redm: #40191e;
+    --kd-blue: #7aa5ff;
+    --kd-blued: #a9c4ff;
+    --kd-bluem: #1a2a4f;
+    --kd-on: #2bd389;
+    --kd-on-ink: #0b1a13;
+  }
+}
+
+/* ---- hero: the live topic (the script swaps the still image for an <svg>) ---- */
+
+.post > .hero > .kd-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--kd-border);
+  border-radius: 0.75rem;
+  background: var(--kd-card);
+}
+
+.kd-hero text {
+  fill: var(--kd-ink);
+}
+
+.kd-hero .kd-h-b {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.kd-hero .kd-h-s {
+  fill: var(--kd-ink2);
+  font-size: 15.5px;
+}
+
+.kd-hero .kd-h-m {
+  font-family: var(--kd-mono);
+}
+
+.kd-hero .kd-h-strong {
+  fill: var(--kd-ink);
+  font-weight: 600;
+}
+
+.kd-hero .kd-h-o {
+  fill: var(--kd-ink2);
+  font: 12px var(--kd-mono);
+}
+
+.kd-hero .kd-h-p {
+  fill: var(--kd-ink2);
+  font: 700 14px var(--kd-mono);
+}
+
+.kd-hero .kd-h-k {
+  font: 13.5px var(--kd-mono);
+}
+
+.kd-hero .kd-h-c {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.kd-hero .kd-h-dim {
+  fill: var(--kd-ink2);
+  font: 14px var(--kd-mono);
+}
+
+.kd-hero .kd-h-card {
+  fill: var(--kd-surf);
+  stroke: var(--kd-line);
+  stroke-width: 1.25;
+}
+
+.kd-hero .kd-h-track {
+  fill: var(--kd-surf2);
+  stroke: var(--kd-hair);
+  stroke-width: 1;
+}
+
+.kd-hero .kd-h-grp {
+  stroke-width: 1.5;
+}
+
+.kd-hero .kd-h-gb {
+  fill: var(--kd-mist);
+  stroke: var(--kd-acc);
+}
+
+.kd-hero .kd-h-ga {
+  fill: var(--kd-bluem);
+  stroke: var(--kd-blue);
+}
+
+.kd-hero .kd-h-cell {
+  stroke: rgba(0, 0, 0, 0.25);
+  stroke-width: 1;
+}
+
+/* one colour per record key */
+.kd-hero .kd-hk0 { fill: #f2b63c; }
+.kd-hero .kd-hk1 { fill: #ef7f6b; }
+.kd-hero .kd-hk2 { fill: #9b8af0; }
+.kd-hero .kd-hk3 { fill: #e57fb5; }
+.kd-hero .kd-hk4 { fill: #4fbfd8; }
+.kd-hero .kd-hk5 { fill: #98a0b3; }
+
+.kd-hero .kd-h-fl {
+  stroke: var(--kd-ink);
+  stroke-width: 3;
+}
+
+.kd-hero .kd-h-pb {
+  fill: var(--kd-acc);
+}
+
+.kd-hero .kd-h-pa {
+  fill: var(--kd-blue);
+}
+
+/* ---- numbers strip under the introduction ---- */
+
+.post > .kd-stats {
+  display: grid;
+  grid-column: wide;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0.5rem 0 2.25rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kd-stats > div {
+  padding: 1.1rem 1rem 1.2rem;
+  border-left: 1px solid var(--rule);
+}
+
+.kd-stats > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.kd-stats b {
+  display: block;
+  color: var(--kd-accd);
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kd-stats span {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 44rem) {
+  .post > .kd-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kd-stats > div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .kd-stats > div:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* ---- part openers: a rule above each part, and its one-line summary ---- */
+
+.post > h2[id] {
+  margin-top: 4.5rem;
+  padding-top: 2.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.post > p.kd-lead {
+  color: var(--muted);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* ---- citations, and the thing a link lands on ---- */
+
+.post sup {
+  line-height: 0;
+  font-size: 0.72em;
+  white-space: nowrap;
+}
+
+.post sup a {
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.post sup a:hover {
+  text-decoration: underline;
+}
+
+.post ol > li[id] {
+  scroll-margin-top: 5rem;
+  overflow-wrap: anywhere;
+}
+
+.post ol > li[id]:target {
+  border-radius: 0.25rem;
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 0.35rem var(--accent-soft);
+}
+
+.post > p.figure[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+.post > p.figure[id]:target em {
+  color: var(--text);
+}
+
+/* ---- "Try it" explainers ---- */
+
+.post > .kd-widget {
+  grid-column: wide;
+  margin: 0.5rem 0 2.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.kd-widget[hidden] {
+  display: none;
+}
+
+.kd-widget-label {
+  margin: 0 0 0.6rem;
+  color: var(--kd-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.kd-widget-label span {
+  margin-right: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--kd-on);
+  color: var(--kd-on-ink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.08em;
+}
+
+.kd-wg {
+  padding: clamp(0.9rem, 2vw, 1.4rem);
+  border: 1.5px solid var(--kd-acc);
+  border-radius: 0.75rem;
+  background: var(--kd-card);
+  color: var(--kd-ink);
+  outline: none;
+}
+
+.kd-wg:focus-visible {
+  box-shadow: 0 0 0 3px var(--kd-mist);
+}
+
+.kd-wg p {
+  margin: 0;
+}
+
+.kd-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.4rem;
+  align-items: flex-end;
+}
+
+.kd-fld {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--kd-ink2);
+  font-size: 0.875rem;
+}
+
+.kd-fld.kd-grow {
+  flex: 1 1 14rem;
+}
+
+.kd-fld b {
+  color: var(--kd-ink);
+}
+
+.kd-fld input[type='text'],
+.kd-fld input[type='number'] {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--kd-hair);
+  border-radius: 0.6rem;
+  background: var(--kd-surf2);
+  color: var(--kd-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.kd-fld input[type='text'] {
+  font-family: var(--kd-mono);
+}
+
+.kd-fld input[type='number'] {
+  width: 7.75rem;
+}
+
+.kd-fld input[type='range'] {
+  width: 12.5rem;
+  max-width: 100%;
+  height: 2.75rem;
+  accent-color: var(--kd-acc);
+}
+
+.kd-fld input:focus-visible,
+.kd-segs button:focus-visible,
+.kd-btn:focus-visible {
+  outline: 2px solid var(--kd-acc);
+  outline-offset: 2px;
+}
+
+.kd-segs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.kd-segs button,
+.kd-btn {
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--kd-hair);
+  border-radius: 0.6rem;
+  background: var(--kd-surf2);
+  color: var(--kd-ink);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kd-segs button {
+  min-width: 2.75rem;
+}
+
+.kd-segs button:hover,
+.kd-btn:hover:not(:disabled) {
+  border-color: var(--kd-acc);
+}
+
+.kd-segs button[aria-checked='true'],
+.kd-btn.kd-pri {
+  border-color: var(--kd-on);
+  background: var(--kd-on);
+  color: var(--kd-on-ink);
+}
+
+.kd-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.kd-step {
+  margin-left: auto;
+  color: var(--kd-ink2);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kd-wg .kd-cap {
+  min-height: 4.6em;
+  margin: 0.6rem 0 0.9rem;
+  font-size: 1rem;
+}
+
+.kd-wg .kd-note {
+  margin-top: 0.9rem;
+  color: var(--kd-ink2);
+  font-size: 0.875rem;
+}
+
+.kd-wg .kd-hint {
+  margin: 0 0 0.75rem;
+  color: var(--kd-ink2);
+  font-size: 0.8125rem;
+}
+
+.kd-wg .kd-hint code {
+  font-size: 0.95em;
+}
+
+/* key -> partition */
+.kd-pipe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0.75rem;
+}
+
+.kd-pipe i {
+  color: var(--kd-ink2);
+  font-style: normal;
+}
+
+.kd-hp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--kd-surf2);
+}
+
+.kd-hp span {
+  color: var(--kd-ink2);
+  font-size: 0.78rem;
+}
+
+.kd-hp b {
+  font: 600 0.9375rem/1.3 var(--kd-mono);
+  overflow-wrap: anywhere;
+}
+
+.kd-hp.kd-on {
+  background: var(--kd-mist);
+  outline: 1.5px solid var(--kd-acc);
+}
+
+.kd-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.kd-parts span {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--kd-hair);
+  border-radius: 0.5rem;
+  color: var(--kd-ink2);
+  font: 500 0.8125rem/1.3 var(--kd-mono);
+}
+
+.kd-parts span.kd-on {
+  border-color: var(--kd-on);
+  background: var(--kd-on);
+  color: var(--kd-on-ink);
+  font-weight: 700;
+}
+
+/* high watermark stepper: drawn with the figures' own classes */
+.kd-scroll {
+  overflow-x: auto;
+}
+
+.kd-dg {
+  display: block;
+  width: 100%;
+  min-width: 35rem;
+  height: auto;
+}
+
+.kd-dg text { fill: var(--kd-ink); font-size: 14px; }
+.kd-dg .t2 { fill: var(--kd-ink2); }
+.kd-dg .ts { font-size: 12.5px; }
+.kd-dg .tx { font-size: 11.5px; }
+.kd-dg .th { font-weight: 600; }
+.kd-dg .tm { font-family: var(--kd-mono); font-size: 12.5px; }
+.kd-dg .tacc { fill: var(--kd-accd); }
+.kd-dg .tamb { fill: var(--kd-amberd); }
+.kd-dg .ghost { fill: none; stroke: var(--kd-line); stroke-width: 1.25; stroke-dasharray: 5 4; }
+.kd-dg .lacc { fill: none; stroke: var(--kd-acc); stroke-width: 2; }
+.kd-dg .ah-acc { fill: var(--kd-acc); }
+.kd-dg .c-ok { fill: var(--kd-mist); stroke: var(--kd-acc); stroke-width: 1.25; }
+.kd-dg .c-new { fill: var(--kd-amberm); stroke: var(--kd-amber); stroke-width: 1.25; }
+
+/* transaction stepper (stands in for Figure 36) */
+.kd-dg.kd-dg-txn { min-width: 44rem; }
+.kd-dg .tred { fill: var(--kd-red); }
+.kd-dg .tblue { fill: var(--kd-blued); }
+.kd-dg .tlab { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; }
+.kd-dg .kd-caps { letter-spacing: 0.08em; text-transform: uppercase; }
+.kd-dg .tstrike { text-decoration: line-through; }
+.kd-dg .halo { paint-order: stroke; stroke: var(--kd-card); stroke-width: 4.5px; stroke-linejoin: round; }
+.kd-dg .box { fill: var(--kd-surf); stroke: var(--kd-line); stroke-width: 1.25; }
+.kd-dg .bacc { fill: var(--kd-mist); stroke: var(--kd-acc); stroke-width: 1.75; }
+.kd-dg .bblue { fill: var(--kd-bluem); stroke: var(--kd-blue); stroke-width: 1.5; }
+.kd-dg .panel { fill: var(--kd-surf2); stroke: none; }
+.kd-dg .z0 { fill: var(--kd-card); stroke: var(--kd-hair); }
+.kd-dg .zamb { fill: var(--kd-amberm); stroke: var(--kd-amber); }
+.kd-dg .zacc { fill: var(--kd-mist); stroke: var(--kd-acc); }
+.kd-dg .zred { fill: var(--kd-redm); stroke: var(--kd-red); }
+.kd-dg .lhair { fill: none; stroke: var(--kd-hair); stroke-width: 1; }
+.kd-dg .ln { fill: none; stroke: var(--kd-line); stroke-width: 1.5; }
+.kd-dg .link { fill: none; stroke: var(--kd-ink); stroke-width: 1.5; }
+.kd-dg .lblue { fill: none; stroke: var(--kd-blue); stroke-width: 2; }
+.kd-dg .lred { fill: none; stroke: var(--kd-red); stroke-width: 2; }
+.kd-dg .dash { stroke-dasharray: 5 4; }
+.kd-dg .ah-ink { fill: var(--kd-ink); }
+.kd-dg .ah-ln { fill: var(--kd-line); }
+.kd-dg .ah-blue { fill: var(--kd-blue); }
+.kd-dg .ah-red { fill: var(--kd-red); }
+.kd-dg .c-ab { fill: var(--kd-redm); stroke: var(--kd-red); stroke-width: 1.25; }
+.kd-dg .c-mk { fill: var(--kd-card); stroke: var(--kd-ink); stroke-width: 1.75; }
+.kd-dg .nb { fill: var(--kd-ink); }
+.kd-dg .nb-now { fill: var(--kd-acc); }
+.kd-dg .nb-fut { fill: var(--kd-card); stroke: var(--kd-hair); stroke-width: 1.5; }
+.kd-dg .nbt { fill: var(--kd-card); font-size: 12px; font-weight: 700; }
+.kd-dg .nbt.nb-futt { fill: var(--kd-ink2); }
+.kd-dg .kd-past { opacity: 0.5; }
+.kd-dg .kd-now { animation: kd-in 0.45s ease-out both; }
+.kd-dg .kd-now.kd-rtl { animation-name: kd-in-rtl; }
+.kd-dg .kd-pop { animation: kd-pop 0.4s ease-out both; transform-box: fill-box; transform-origin: center; }
+
+@keyframes kd-in { from { opacity: 0; transform: translateX(-14px); } }
+@keyframes kd-in-rtl { from { opacity: 0; transform: translateX(14px); } }
+@keyframes kd-pop { from { opacity: 0; transform: scale(0.6); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kd-dg .kd-now,
+  .kd-dg .kd-pop {
+    animation: none;
+  }
+}
+
+/* once the stepper mounts, it replaces the figure's images; the caption stays */
+/* !important: the site's light/dark image switch is more specific than this */
+.post > p.figure.kd-stepped img {
+  display: none !important;
+}
+
+/* keep the caption close to the stepper that replaced its images */
+.post > .kd-widget:has(+ p.figure.kd-stepped) {
+  margin-bottom: 0;
+}
+
+.post > p.figure.kd-stepped {
+  margin-top: 0.75rem;
+}
+
+.post > .kd-widget[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+/* durability explorer */
+.kd-brokers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0.75rem;
+}
+
+.kd-bk {
+  min-width: 7.4rem;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--kd-hair);
+  border-radius: 0.75rem;
+}
+
+.kd-bk b {
+  display: block;
+  font-size: 0.9375rem;
+}
+
+.kd-bk span {
+  color: var(--kd-ink2);
+  font-size: 0.8125rem;
+}
+
+.kd-bk.kd-up {
+  border-color: var(--kd-acc);
+  background: var(--kd-mist);
+}
+
+.kd-bk.kd-dn {
+  border-color: var(--kd-red);
+  background: var(--kd-redm);
+}
+
+.kd-out {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.kd-dv {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  background: var(--kd-surf2);
+}
+
+.kd-dv span {
+  display: block;
+  color: var(--kd-ink2);
+  font-size: 0.8125rem;
+}
+
+.kd-dv b {
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+
+.kd-dv.kd-ok { background: var(--kd-mist); }
+.kd-dv.kd-warn { background: var(--kd-amberm); }
+.kd-dv.kd-bad { background: var(--kd-redm); }
+
+@media (max-width: 38rem) {
+  .kd-out {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* assignment playground */
+.kd-grid {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1.1rem 0 0.4rem;
+}
+
+.kd-ar {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 1.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.6rem;
+  background: var(--kd-surf2);
+}
+
+.kd-ar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.kd-ar i {
+  color: var(--kd-ink2);
+  font-style: normal;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.kd-ar span {
+  padding: 0.25rem 0.45rem;
+  border-radius: 0.45rem;
+  font: 600 0.8125rem/1.3 var(--kd-mono);
+}
+
+.kd-ar .kd-tka {
+  background: var(--kd-bluem);
+  color: var(--kd-blued);
+}
+
+.kd-ar .kd-tkb {
+  background: var(--kd-mist);
+  color: var(--kd-accd);
+}
+
+.kd-ar em {
+  color: var(--kd-ink2);
+  font-size: 0.875rem;
+}
+
+/* tiered storage calculator */
+.kd-bars {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.kd-row {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr) 9.5rem;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.kd-row > div {
+  display: flex;
+  height: 1.75rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--kd-surf2);
+}
+
+.kd-row i {
+  display: block;
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.kd-row .kd-g { background: var(--kd-line); }
+.kd-row .kd-bl { background: var(--kd-blue); }
+.kd-row .kd-gr { background: var(--kd-acc); }
+
+.kd-row b {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.kd-wg .kd-sum {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 38rem) {
+  .kd-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .kd-row > div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kd-row i {
+    transition: none;
+  }
+}
+
+/* the assignment playground's two choice groups sit in the same row as its sliders */
+.kd-ctl > .kd-a-segs {
+  display: contents;
+}
